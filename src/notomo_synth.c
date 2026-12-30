@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 #include "notomo.h"
+#include "notomo_trig.h"
 
 #include <math.h>
 #include <string.h>
@@ -59,6 +60,13 @@ void notomo_fit_gtd_linear(const double *f_hz,
     *out_r2 = r2;
 }
 
+static void sync_band_f32(const notomo_band_in_t *b, int u, notomo_ws_t *ws) {
+    for (int m = 0; m < b->n_crs; ++m) {
+        ws->wf_re[u][m] = (float)ws->work_re[u][m];
+        ws->wf_im[u][m] = (float)ws->work_im[u][m];
+    }
+}
+
 static double eval_coherent(const notomo_scene_t *scene,
                             const int *band_idx,
                             int n_use,
@@ -68,18 +76,13 @@ static double eval_coherent(const notomo_scene_t *scene,
                             double *out_ar,
                             double *out_ai) {
     double sr = 0.0, si = 0.0, wtot = 0.0;
-    double tau_s = tau_ns * 1.0e-9;
     for (int u = 0; u < n_use; ++u) {
         const notomo_band_in_t *b = NULL;
         double br = 0.0, bi = 0.0;
         if (ws->band_used[u] < 0.5) { continue; }
         b = &scene->bands[band_idx[u]];
-        for (int m = 0; m < b->n_crs; ++m) {
-            double ang = 2.0 * NOTOMO_PI * (b->carrier_hz + b->df_hz[m] - f_ref_hz) * tau_s;
-            double c = cos(ang), s = sin(ang);
-            br += ws->work_re[u][m] * c - ws->work_im[u][m] * s;
-            bi += ws->work_re[u][m] * s + ws->work_im[u][m] * c;
-        }
+        notomo_corr_f32(ws->wf_re[u], ws->wf_im[u], ws->wf_df[u], b->n_crs,
+                        b->carrier_hz - f_ref_hz, tau_ns, &br, &bi);
         sr += ws->weights[u] * br / (double)b->n_crs;
         si += ws->weights[u] * bi / (double)b->n_crs;
         wtot += ws->weights[u];
@@ -95,18 +98,14 @@ static double eval_incoherent(const notomo_scene_t *scene,
                               int n_use,
                               const notomo_ws_t *ws,
                               double tau_ns) {
-    double score = 0.0, wtot = 0.0, tau_s = tau_ns * 1.0e-9;
+    double score = 0.0, wtot = 0.0;
     for (int u = 0; u < n_use; ++u) {
         const notomo_band_in_t *b = NULL;
         double br = 0.0, bi = 0.0;
         if (ws->band_used[u] < 0.5) { continue; }
         b = &scene->bands[band_idx[u]];
-        for (int m = 0; m < b->n_crs; ++m) {
-            double ang = 2.0 * NOTOMO_PI * b->df_hz[m] * tau_s;
-            double c = cos(ang), s = sin(ang);
-            br += ws->work_re[u][m] * c - ws->work_im[u][m] * s;
-            bi += ws->work_re[u][m] * s + ws->work_im[u][m] * c;
-        }
+        notomo_corr_f32(ws->wf_re[u], ws->wf_im[u], ws->wf_df[u], b->n_crs,
+                        0.0, tau_ns, &br, &bi);
         br /= (double)b->n_crs;
         bi /= (double)b->n_crs;
         score += ws->weights[u] * (br * br + bi * bi);
@@ -169,10 +168,12 @@ static void subtract_atom_coh(const notomo_scene_t *scene,
         ci = ai + bi * x;
         for (int m = 0; m < b->n_crs; ++m) {
             double ang = -2.0 * NOTOMO_PI * (b->carrier_hz + b->df_hz[m] - f_ref_hz) * tau_s;
-            double c = cos(ang), s = sin(ang);
+            double c = 0.0, s = 0.0;
+            notomo_sincos(ang, &c, &s);
             ws->work_re[u][m] -= cr * c - ci * s;
             ws->work_im[u][m] -= cr * s + ci * c;
         }
+        sync_band_f32(b, u, ws);
     }
 }
 
@@ -190,7 +191,8 @@ static void subtract_atom_incoh(const notomo_scene_t *scene,
         b = &scene->bands[band_idx[u]];
         for (int m = 0; m < b->n_crs; ++m) {
             double ang = 2.0 * NOTOMO_PI * b->df_hz[m] * tau_s;
-            double c = cos(ang), s = sin(ang);
+            double c = 0.0, s = 0.0;
+            notomo_sincos(ang, &c, &s);
             cr += ws->work_re[u][m] * c - ws->work_im[u][m] * s;
             ci += ws->work_re[u][m] * s + ws->work_im[u][m] * c;
         }
@@ -199,10 +201,12 @@ static void subtract_atom_incoh(const notomo_scene_t *scene,
         out_band_amp[u] = hypot(cr, ci);
         for (int m = 0; m < b->n_crs; ++m) {
             double ang = -2.0 * NOTOMO_PI * b->df_hz[m] * tau_s;
-            double c = cos(ang), s = sin(ang);
+            double c = 0.0, s = 0.0;
+            notomo_sincos(ang, &c, &s);
             ws->work_re[u][m] -= cr * c - ci * s;
             ws->work_im[u][m] -= cr * s + ci * c;
         }
+        sync_band_f32(b, u, ws);
     }
 }
 
@@ -228,7 +232,8 @@ static void solve_gtd_atom(const notomo_scene_t *scene,
         x = log(b->carrier_hz / f_ref_hz);
         for (int m = 0; m < b->n_crs; ++m) {
             double ang = 2.0 * NOTOMO_PI * (b->carrier_hz + b->df_hz[m] - f_ref_hz) * tau_s;
-            double c = cos(ang), s = sin(ang);
+            double c = 0.0, s = 0.0;
+            notomo_sincos(ang, &c, &s);
             cr += ws->work_re[u][m] * c - ws->work_im[u][m] * s;
             ci += ws->work_re[u][m] * s + ws->work_im[u][m] * c;
         }
@@ -265,6 +270,7 @@ static void relax_refine_coherent(const notomo_scene_t *scene,
                 if (nc > 0) {
                     memcpy(ws->work_re[u], ws->res_re[u], (size_t)nc * sizeof(double));
                     memcpy(ws->work_im[u], ws->res_im[u], (size_t)nc * sizeof(double));
+                    sync_band_f32(&scene->bands[band_idx[u]], u, ws);
                 }
             }
             for (int q = 0; q < n_taps; ++q) {
@@ -337,18 +343,11 @@ static int eval_2coh_all(const notomo_scene_t *scene,
         const notomo_band_in_t *b = &scene->bands[band_idx[u]];
         double w = ws->weights[u], n = (double)b->n_crs;
         double bgr = 0.0, bgi = 0.0, b0r = 0.0, b0i = 0.0, b1r = 0.0, b1i = 0.0;
-        for (int m = 0; m < b->n_crs; ++m) {
-            double frel = b->carrier_hz + b->df_hz[m] - f_ref_hz;
-            double a0 = 2.0 * NOTOMO_PI * frel * (t0 * 1.0e-9);
-            double a1 = 2.0 * NOTOMO_PI * frel * (t1 * 1.0e-9);
-            double c0 = cos(a0), s0 = sin(a0), c1 = cos(a1), s1 = sin(a1);
-            bgr += cos(a0 - a1); bgi += sin(a0 - a1);
-            b0r += ws->res_re[u][m] * c0 - ws->res_im[u][m] * s0;
-            b0i += ws->res_re[u][m] * s0 + ws->res_im[u][m] * c0;
-            b1r += ws->res_re[u][m] * c1 - ws->res_im[u][m] * s1;
-            b1i += ws->res_re[u][m] * s1 + ws->res_im[u][m] * c1;
-        }
-        gr += w * bgr / n; gi += w * bgi / n;
+        double foff = b->carrier_hz - f_ref_hz;
+        notomo_mean_phasor_f32(ws->wf_df[u], b->n_crs, foff, t0 - t1, &bgr, &bgi);
+        notomo_corr_f32(ws->wf_re[u], ws->wf_im[u], ws->wf_df[u], b->n_crs, foff, t0, &b0r, &b0i);
+        notomo_corr_f32(ws->wf_re[u], ws->wf_im[u], ws->wf_df[u], b->n_crs, foff, t1, &b1r, &b1i);
+        gr += w * bgr; gi += w * bgi;
         y0r += w * b0r / n; y0i += w * b0i / n;
         y1r += w * b1r / n; y1i += w * b1i / n; wt += w;
     }
@@ -420,6 +419,7 @@ int notomo_synth_multiband(const notomo_scene_t *scene,
         if (nc > 0) {
             memcpy(ws->work_re[u], ws->res_re[u], (size_t)nc * sizeof(double));
             memcpy(ws->work_im[u], ws->res_im[u], (size_t)nc * sizeof(double));
+            sync_band_f32(&scene->bands[band_idx[u]], u, ws);
         }
     }
     if (coherent_mode) {

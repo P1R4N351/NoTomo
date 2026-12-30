@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* NoTomo v0.1.0: Receive-only multi-band coherent-aperture, GTD diffraction
+/* NoTomo v1.0.0: Receive-only multi-band coherent-aperture, GTD diffraction
  * exponent (gamma), carrier-normalized Doppler spur filter, and 2D bistatic
  * ellipsoid cellular tomograph for ESP32-S3. Zero heap in src/, 0 B .data/.bss. */
 #ifndef NOTOMO_H
@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-#define NOTOMO_VERSION      "0.1.0"
+#define NOTOMO_VERSION      "1.0.0"
 #define NOTOMO_RX_ONLY      1
 #define NOTOMO_C_MPS        299702547.0
 #define NOTOMO_PI           3.14159265358979323846
@@ -142,8 +142,9 @@ typedef struct {
     double res_im[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
     double work_re[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
     double work_im[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
-    double tmp_re[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
-    double tmp_im[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
+    float wf_re[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
+    float wf_im[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
+    float wf_df[NOTOMO_MAX_BANDS][NOTOMO_MAX_CRS];
     double weights[NOTOMO_MAX_BANDS];
     double band_los_ns[NOTOMO_MAX_BANDS];
     double band_used[NOTOMO_MAX_BANDS];

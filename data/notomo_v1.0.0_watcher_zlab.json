@@ -1,0 +1,906 @@
+{
+  "schema": "notomo.live-capture/v1",
+  "version": "1.0.0",
+  "platform": "ESP32-S3 (SenseCAP Watcher, ota_2 receive-only trial slot)",
+  "capture_utc": "2026-12-30T07:01:45Z",
+  "analyze_ms_on_chip": 3216.67,
+  "capture_seq": 59,
+  "sd_payload_sha256": "fe754ba78ca342069b1e44c44492c3959b7dfca4a3d3bee8a55fa80ac743aa80",
+  "tomo": {
+    "app": "notomo_fw",
+    "v": "1.0.0",
+    "ok": true,
+    "pci": 156,
+    "bands": 4,
+    "span_mhz": 712.5,
+    "rayleigh_single_ns": 55.56,
+    "rayleigh_virt_ns": 1.369,
+    "eta_coh": 0.0075,
+    "coherent_locked": false,
+    "mode": "GROUP_PHASE_FREE",
+    "synth": [
+      {
+        "tau_ns": 3.37,
+        "excess_m": 1.01,
+        "rel_db": -12.14,
+        "gtd_gamma": -2.0,
+        "gtd_r2": 0.268,
+        "gtd_class": "EDGE_DIFFRACTION",
+        "bands": 4
+      },
+      {
+        "tau_ns": 52.32,
+        "excess_m": 15.68,
+        "rel_db": -13.05,
+        "gtd_gamma": -0.155,
+        "gtd_r2": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "bands": 4
+      },
+      {
+        "tau_ns": 189.66,
+        "excess_m": 56.842,
+        "rel_db": -26.41,
+        "gtd_gamma": -2.0,
+        "gtd_r2": 0.807,
+        "gtd_class": "EDGE_DIFFRACTION",
+        "bands": 4
+      },
+      {
+        "tau_ns": 3.0,
+        "excess_m": 0.899,
+        "rel_db": -27.91,
+        "gtd_gamma": -2.0,
+        "gtd_r2": 0.073,
+        "gtd_class": "EDGE_DIFFRACTION",
+        "bands": 4
+      },
+      {
+        "tau_ns": 95.2,
+        "excess_m": 28.532,
+        "rel_db": -26.65,
+        "gtd_gamma": 2.0,
+        "gtd_r2": 0.529,
+        "gtd_class": "CORNER_TRIHEDRAL",
+        "bands": 4
+      },
+      {
+        "tau_ns": 42.11,
+        "excess_m": 12.62,
+        "rel_db": -33.08,
+        "gtd_gamma": -2.0,
+        "gtd_r2": 0.315,
+        "gtd_class": "EDGE_DIFFRACTION",
+        "bands": 4
+      }
+    ],
+    "clusters": [
+      {
+        "tau_ns": 86.28,
+        "tau_std_ns": 0.0,
+        "excess_m": 25.86,
+        "rel_db": -19.99,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      },
+      {
+        "tau_ns": 212.51,
+        "tau_std_ns": 0.0,
+        "excess_m": 63.69,
+        "rel_db": -20.67,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      },
+      {
+        "tau_ns": 44.78,
+        "tau_std_ns": 4.02,
+        "excess_m": 13.42,
+        "rel_db": -13.68,
+        "gtd_gamma": 2.0,
+        "gtd_class": "CORNER_TRIHEDRAL",
+        "band_hits": 2
+      },
+      {
+        "tau_ns": 159.39,
+        "tau_std_ns": 0.0,
+        "excess_m": 47.77,
+        "rel_db": -22.82,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      },
+      {
+        "tau_ns": 381.92,
+        "tau_std_ns": 0.0,
+        "excess_m": 114.46,
+        "rel_db": -22.38,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      },
+      {
+        "tau_ns": 365.56,
+        "tau_std_ns": 0.0,
+        "excess_m": 109.56,
+        "rel_db": -23.09,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      },
+      {
+        "tau_ns": 56.92,
+        "tau_std_ns": 0.0,
+        "excess_m": 17.06,
+        "rel_db": -22.78,
+        "gtd_gamma": 0.0,
+        "gtd_class": "SPECULAR_WALL",
+        "band_hits": 1
+      }
+    ],
+    "vel": [
+      {
+        "delay_ns": 151.91,
+        "vel_mps": 0.0217,
+        "vel_std_mps": 0.0907,
+        "raw_hz_span": 0.488,
+        "band_hits": 2,
+        "velocity_verified": false,
+        "is_fixed_hz_spur": false
+      },
+      {
+        "delay_ns": 217.01,
+        "vel_mps": 0.0046,
+        "vel_std_mps": 0.0709,
+        "raw_hz_span": 0.098,
+        "band_hits": 2,
+        "velocity_verified": false,
+        "is_fixed_hz_spur": false
+      }
+    ],
+    "grid": {
+      "peak_x_m": 0.0,
+      "peak_y_m": 33.33,
+      "dyn_range_db": 11.68
+    }
+  },
+  "bands_raw": [
+    {
+      "ok": true,
+      "ver": "1.0.1",
+      "f_khz": 2120000,
+      "pci": 156,
+      "nprb": 100,
+      "ports": 2,
+      "tdd": false,
+      "gain": 52,
+      "corr_ppb": -7905,
+      "n_frames": 512,
+      "n_valid": 244,
+      "valid_pct": 47.66,
+      "cap_ms": 5100.0,
+      "dsp_ms_avg": 13.03,
+      "dsp_ms_max": 13.12,
+      "sinr_db": 12.25,
+      "sym0_rms_ns": 12.758,
+      "align_rms_ns": 0.0005,
+      "lo_ph_rms_rad": 1.554,
+      "los_gain_cv": 0.0234,
+      "sr": {
+        "floor_db": -41.62,
+        "tau_rms_ns": 37.75,
+        "p_mdl": 3,
+        "eig": [
+          1.0,
+          0.0077,
+          0.0016,
+          0.001,
+          0.0008,
+          0.0008
+        ],
+        "min_sep_ns": 47.03,
+        "resid_db": -18.43,
+        "ifft_taps": [
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          },
+          {
+            "ns": 200.74,
+            "m": 60.18,
+            "db": -19.36
+          }
+        ],
+        "relax_taps": [
+          {
+            "ns": -47.03,
+            "m": -14.1,
+            "db": -16.9
+          },
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          },
+          {
+            "ns": 86.28,
+            "m": 25.87,
+            "db": -19.99
+          },
+          {
+            "ns": 212.51,
+            "m": 63.71,
+            "db": -20.67
+          }
+        ]
+      },
+      "dd": {
+        "k_ratio_db": 25.82,
+        "k_phase_db": 25.27,
+        "nu_rms_ratio_hz": 0.17,
+        "nu_rms_phase_hz": 0.17,
+        "dyn_ratio_det": true,
+        "dyn_ratio_hz": 0.488,
+        "dyn_ratio_ns": 130.21,
+        "dyn_ratio_snr_db": 25.5,
+        "dyn_phase_det": true,
+        "dyn_phase_hz": 0.488,
+        "dyn_phase_ns": 86.81,
+        "dyn_phase_snr_db": 25.94,
+        "rho_1s": 0.9954,
+        "rho_2s": 0.9953,
+        "rho_5s": 0.9913,
+        "rho_8s": null,
+        "tc_50_s": 5.1,
+        "xport_det": true,
+        "xport_hz": 0.488,
+        "xport_ns": 130.21,
+        "xport_snr_db": 29.44,
+        "xport_p0_snr_db": 25.5,
+        "xport_p1_snr_db": 31.45,
+        "xport_amp_db": -1.02,
+        "xport_phase_deg": -4.15
+      },
+      "slices": [
+        {
+          "t": 0.64,
+          "hz": 2.34,
+          "snr": 17.21,
+          "ns": 260.4
+        },
+        {
+          "t": 0.96,
+          "hz": 9.38,
+          "snr": 15.7,
+          "ns": 260.4
+        },
+        {
+          "t": 1.28,
+          "hz": 6.25,
+          "snr": 12.43,
+          "ns": 824.7
+        },
+        {
+          "t": 1.6,
+          "hz": -5.47,
+          "snr": 14.43,
+          "ns": 694.4
+        },
+        {
+          "t": 1.92,
+          "hz": 2.34,
+          "snr": 16.51,
+          "ns": 434.0
+        },
+        {
+          "t": 2.24,
+          "hz": 2.34,
+          "snr": 16.66,
+          "ns": 434.0
+        },
+        {
+          "t": 2.56,
+          "hz": -2.34,
+          "snr": 15.98,
+          "ns": 217.0
+        },
+        {
+          "t": 2.88,
+          "hz": 2.34,
+          "snr": 13.52,
+          "ns": 390.6
+        },
+        {
+          "t": 3.2,
+          "hz": 2.34,
+          "snr": 12.02,
+          "ns": 390.6
+        },
+        {
+          "t": 3.52,
+          "hz": 3.12,
+          "snr": 13.92,
+          "ns": 737.8
+        },
+        {
+          "t": 3.84,
+          "hz": 8.59,
+          "snr": 13.84,
+          "ns": 260.4
+        },
+        {
+          "t": 4.16,
+          "hz": 2.34,
+          "snr": 13.63,
+          "ns": 651.0
+        },
+        {
+          "t": 4.48,
+          "hz": 2.34,
+          "snr": 18.56,
+          "ns": 390.6
+        }
+      ],
+      "tracks": [
+        {
+          "t0": 0.64,
+          "t1": 4.48,
+          "dur": 3.84,
+          "hz": 2.49,
+          "slope": 0.3,
+          "snr": 18.56,
+          "ns": 390.6
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "ver": "1.0.1",
+      "f_khz": 1937500,
+      "pci": 156,
+      "nprb": 75,
+      "ports": 2,
+      "tdd": false,
+      "gain": 52,
+      "corr_ppb": -7922,
+      "n_frames": 512,
+      "n_valid": 250,
+      "valid_pct": 48.83,
+      "cap_ms": 5100.0,
+      "dsp_ms_avg": 12.51,
+      "dsp_ms_max": 12.57,
+      "sinr_db": 13.67,
+      "sym0_rms_ns": 10.102,
+      "align_rms_ns": 0.0001,
+      "lo_ph_rms_rad": 2.194,
+      "los_gain_cv": 0.0242,
+      "sr": {
+        "floor_db": -42.71,
+        "tau_rms_ns": 44.05,
+        "p_mdl": 3,
+        "eig": [
+          1.0,
+          0.0085,
+          0.0017,
+          0.0005,
+          0.0003,
+          0.0003
+        ],
+        "min_sep_ns": 39.33,
+        "resid_db": -21.49,
+        "ifft_taps": [
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          }
+        ],
+        "relax_taps": [
+          {
+            "ns": -52.96,
+            "m": -15.88,
+            "db": -18.04
+          },
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          },
+          {
+            "ns": 39.33,
+            "m": 11.79,
+            "db": -19.27
+          },
+          {
+            "ns": 159.39,
+            "m": 47.78,
+            "db": -22.82
+          },
+          {
+            "ns": 381.92,
+            "m": 114.5,
+            "db": -22.38
+          }
+        ]
+      },
+      "dd": {
+        "k_ratio_db": 25.99,
+        "k_phase_db": 25.66,
+        "nu_rms_ratio_hz": 0.194,
+        "nu_rms_phase_hz": 0.193,
+        "dyn_ratio_det": true,
+        "dyn_ratio_hz": -0.488,
+        "dyn_ratio_ns": 217.01,
+        "dyn_ratio_snr_db": 27.4,
+        "dyn_phase_det": true,
+        "dyn_phase_hz": -0.488,
+        "dyn_phase_ns": 217.01,
+        "dyn_phase_snr_db": 27.69,
+        "rho_1s": 0.9958,
+        "rho_2s": 0.9949,
+        "rho_5s": 0.9902,
+        "rho_8s": null,
+        "tc_50_s": 5.1,
+        "xport_det": true,
+        "xport_hz": -0.488,
+        "xport_ns": 217.01,
+        "xport_snr_db": 25.7,
+        "xport_p0_snr_db": 27.4,
+        "xport_p1_snr_db": 21.74,
+        "xport_amp_db": -5.4,
+        "xport_phase_deg": -136.83
+      },
+      "slices": [
+        {
+          "t": 0.64,
+          "hz": -3.91,
+          "snr": 14.91,
+          "ns": 434.0
+        },
+        {
+          "t": 0.96,
+          "hz": -12.5,
+          "snr": 10.15,
+          "ns": 173.6
+        },
+        {
+          "t": 1.28,
+          "hz": 2.34,
+          "snr": 11.1,
+          "ns": 347.2
+        },
+        {
+          "t": 1.6,
+          "hz": -2.34,
+          "snr": 12.84,
+          "ns": 173.6
+        },
+        {
+          "t": 1.92,
+          "hz": 12.5,
+          "snr": 14.67,
+          "ns": 694.4
+        },
+        {
+          "t": 2.24,
+          "hz": 11.72,
+          "snr": 12.16,
+          "ns": 651.0
+        },
+        {
+          "t": 2.56,
+          "hz": 2.34,
+          "snr": 13.2,
+          "ns": 217.0
+        },
+        {
+          "t": 2.88,
+          "hz": 2.34,
+          "snr": 12.06,
+          "ns": 217.0
+        },
+        {
+          "t": 3.2,
+          "hz": 4.69,
+          "snr": 11.94,
+          "ns": 694.4
+        },
+        {
+          "t": 3.52,
+          "hz": -6.25,
+          "snr": 11.42,
+          "ns": 607.6
+        },
+        {
+          "t": 3.84,
+          "hz": -2.34,
+          "snr": 13.95,
+          "ns": 260.4
+        },
+        {
+          "t": 4.16,
+          "hz": -2.34,
+          "snr": 19.14,
+          "ns": 260.4
+        },
+        {
+          "t": 4.48,
+          "hz": 3.91,
+          "snr": 13.69,
+          "ns": 173.6
+        }
+      ],
+      "tracks": [
+        {
+          "t0": 3.84,
+          "t1": 4.48,
+          "dur": 0.64,
+          "hz": -0.26,
+          "slope": 9.77,
+          "snr": 19.14,
+          "ns": 260.4
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "ver": "1.0.1",
+      "f_khz": 2605000,
+      "pci": 156,
+      "nprb": 100,
+      "ports": 2,
+      "tdd": true,
+      "gain": 52,
+      "corr_ppb": -7990,
+      "n_frames": 512,
+      "n_valid": 250,
+      "valid_pct": 48.83,
+      "cap_ms": 5100.0,
+      "dsp_ms_avg": 13.06,
+      "dsp_ms_max": 13.12,
+      "sinr_db": 18.99,
+      "sym0_rms_ns": 8.356,
+      "align_rms_ns": 0.0001,
+      "lo_ph_rms_rad": 2.185,
+      "los_gain_cv": 0.0199,
+      "sr": {
+        "floor_db": -54.53,
+        "tau_rms_ns": 34.79,
+        "p_mdl": 5,
+        "eig": [
+          1.0,
+          0.0075,
+          0.0012,
+          0.0002,
+          0.0001,
+          0.0
+        ],
+        "min_sep_ns": 47.74,
+        "resid_db": -23.59,
+        "ifft_taps": [
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          }
+        ],
+        "relax_taps": [
+          {
+            "ns": -47.8,
+            "m": -14.33,
+            "db": -19.49
+          },
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          },
+          {
+            "ns": 47.74,
+            "m": 14.31,
+            "db": -10.65
+          },
+          {
+            "ns": 365.56,
+            "m": 109.59,
+            "db": -23.09
+          }
+        ]
+      },
+      "dd": {
+        "k_ratio_db": 27.08,
+        "k_phase_db": 26.64,
+        "nu_rms_ratio_hz": 0.139,
+        "nu_rms_phase_hz": 0.138,
+        "dyn_ratio_det": true,
+        "dyn_ratio_hz": -0.488,
+        "dyn_ratio_ns": 434.03,
+        "dyn_ratio_snr_db": 37.33,
+        "dyn_phase_det": true,
+        "dyn_phase_hz": -0.488,
+        "dyn_phase_ns": 434.03,
+        "dyn_phase_snr_db": 37.35,
+        "rho_1s": 0.9974,
+        "rho_2s": 0.9974,
+        "rho_5s": 0.9974,
+        "rho_8s": null,
+        "tc_50_s": 5.1,
+        "xport_det": true,
+        "xport_hz": -0.977,
+        "xport_ns": 173.61,
+        "xport_snr_db": 37.2,
+        "xport_p0_snr_db": 34.4,
+        "xport_p1_snr_db": 37.95,
+        "xport_amp_db": 4.23,
+        "xport_phase_deg": -40.15
+      },
+      "slices": [
+        {
+          "t": 0.64,
+          "hz": -2.34,
+          "snr": 29.08,
+          "ns": 217.0
+        },
+        {
+          "t": 0.96,
+          "hz": -2.34,
+          "snr": 28.98,
+          "ns": 390.6
+        },
+        {
+          "t": 1.28,
+          "hz": -2.34,
+          "snr": 26.72,
+          "ns": 390.6
+        },
+        {
+          "t": 1.6,
+          "hz": -2.34,
+          "snr": 20.66,
+          "ns": 173.6
+        },
+        {
+          "t": 1.92,
+          "hz": -2.34,
+          "snr": 23.49,
+          "ns": 217.0
+        },
+        {
+          "t": 2.24,
+          "hz": 2.34,
+          "snr": 23.41,
+          "ns": 217.0
+        },
+        {
+          "t": 2.56,
+          "hz": 2.34,
+          "snr": 23.2,
+          "ns": 217.0
+        },
+        {
+          "t": 2.88,
+          "hz": 2.34,
+          "snr": 22.39,
+          "ns": 217.0
+        },
+        {
+          "t": 3.2,
+          "hz": -2.34,
+          "snr": 27.39,
+          "ns": 217.0
+        },
+        {
+          "t": 3.52,
+          "hz": -2.34,
+          "snr": 22.55,
+          "ns": 434.0
+        },
+        {
+          "t": 3.84,
+          "hz": 2.34,
+          "snr": 27.29,
+          "ns": 217.0
+        },
+        {
+          "t": 4.16,
+          "hz": -2.34,
+          "snr": 27.62,
+          "ns": 217.0
+        },
+        {
+          "t": 4.48,
+          "hz": -2.34,
+          "snr": 24.36,
+          "ns": 217.0
+        }
+      ],
+      "tracks": [
+        {
+          "t0": 0.64,
+          "t1": 4.48,
+          "dur": 3.84,
+          "hz": -0.9,
+          "slope": 0.32,
+          "snr": 29.08,
+          "ns": 217.0
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "ver": "1.0.1",
+      "f_khz": 2650000,
+      "pci": 156,
+      "nprb": 100,
+      "ports": 2,
+      "tdd": false,
+      "gain": 48,
+      "corr_ppb": -8044,
+      "n_frames": 512,
+      "n_valid": 248,
+      "valid_pct": 48.44,
+      "cap_ms": 5100.0,
+      "dsp_ms_avg": 13.05,
+      "dsp_ms_max": 13.12,
+      "sinr_db": 17.1,
+      "sym0_rms_ns": 7.836,
+      "align_rms_ns": 0.0002,
+      "lo_ph_rms_rad": 1.551,
+      "los_gain_cv": 0.0256,
+      "sr": {
+        "floor_db": -50.53,
+        "tau_rms_ns": 33.2,
+        "p_mdl": 3,
+        "eig": [
+          1.0,
+          0.0023,
+          0.0005,
+          0.0002,
+          0.0002,
+          0.0002
+        ],
+        "min_sep_ns": 56.92,
+        "resid_db": -21.72,
+        "ifft_taps": [
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          }
+        ],
+        "relax_taps": [
+          {
+            "ns": 0.0,
+            "m": 0.0,
+            "db": 0.0
+          },
+          {
+            "ns": 56.92,
+            "m": 17.06,
+            "db": -22.78
+          }
+        ]
+      },
+      "dd": {
+        "k_ratio_db": 25.5,
+        "k_phase_db": 25.01,
+        "nu_rms_ratio_hz": 0.153,
+        "nu_rms_phase_hz": 0.152,
+        "dyn_ratio_det": true,
+        "dyn_ratio_hz": 0.586,
+        "dyn_ratio_ns": 217.01,
+        "dyn_ratio_snr_db": 36.54,
+        "dyn_phase_det": true,
+        "dyn_phase_hz": 0.586,
+        "dyn_phase_ns": 217.01,
+        "dyn_phase_snr_db": 36.53,
+        "rho_1s": 0.9967,
+        "rho_2s": 0.9973,
+        "rho_5s": 0.9976,
+        "rho_8s": null,
+        "tc_50_s": 5.1,
+        "xport_det": true,
+        "xport_hz": 0.586,
+        "xport_ns": 217.01,
+        "xport_snr_db": 39.48,
+        "xport_p0_snr_db": 36.54,
+        "xport_p1_snr_db": 40.23,
+        "xport_amp_db": 2.25,
+        "xport_phase_deg": -41.77
+      },
+      "slices": [
+        {
+          "t": 0.64,
+          "hz": 2.34,
+          "snr": 24.64,
+          "ns": 217.0
+        },
+        {
+          "t": 0.96,
+          "hz": -2.34,
+          "snr": 23.68,
+          "ns": 217.0
+        },
+        {
+          "t": 1.28,
+          "hz": 2.34,
+          "snr": 18.62,
+          "ns": 173.6
+        },
+        {
+          "t": 1.6,
+          "hz": 2.34,
+          "snr": 17.3,
+          "ns": 173.6
+        },
+        {
+          "t": 1.92,
+          "hz": 2.34,
+          "snr": 20.86,
+          "ns": 217.0
+        },
+        {
+          "t": 2.24,
+          "hz": -2.34,
+          "snr": 21.12,
+          "ns": 217.0
+        },
+        {
+          "t": 2.56,
+          "hz": -2.34,
+          "snr": 26.49,
+          "ns": 217.0
+        },
+        {
+          "t": 2.88,
+          "hz": -3.12,
+          "snr": 23.73,
+          "ns": 217.0
+        },
+        {
+          "t": 3.2,
+          "hz": -2.34,
+          "snr": 24.53,
+          "ns": 217.0
+        },
+        {
+          "t": 3.52,
+          "hz": 2.34,
+          "snr": 24.88,
+          "ns": 217.0
+        },
+        {
+          "t": 3.84,
+          "hz": 2.34,
+          "snr": 28.52,
+          "ns": 217.0
+        },
+        {
+          "t": 4.16,
+          "hz": 2.34,
+          "snr": 27.65,
+          "ns": 217.0
+        },
+        {
+          "t": 4.48,
+          "hz": 3.12,
+          "snr": 23.62,
+          "ns": 217.0
+        }
+      ],
+      "tracks": [
+        {
+          "t0": 0.64,
+          "t1": 4.48,
+          "dur": 3.84,
+          "hz": 0.54,
+          "slope": 0.31,
+          "snr": 28.52,
+          "ns": 217.0
+        }
+      ]
+    }
+  ]
+}

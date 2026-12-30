@@ -15,8 +15,12 @@ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 if(SDR_BOARD STREQUAL "sensecap-watcher")
     idf_build_set_property(COMPILE_DEFINITIONS "SDR_BOARD_WATCHER=1" APPEND)
 endif()
-set(PROJECT_VER "0.1.0")
-project(notomo_fw)
+set(PROJECT_VER "1.0.0")
+if(SDR_BOARD STREQUAL "sensecap-watcher")
+    project(noscatter_fw)
+else()
+    project(notomo_fw)
+endif()
 
 add_custom_command(
     TARGET ${project_elf} POST_BUILD

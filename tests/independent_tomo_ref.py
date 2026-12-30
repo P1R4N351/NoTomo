@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Python reference verification for NoTomo v0.1.0 (7 tests)."""
+"""Independent Python reference verification for NoTomo v1.0.0 (7 tests)."""
 
 import json
 import math
