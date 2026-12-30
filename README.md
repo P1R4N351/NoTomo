@@ -49,3 +49,25 @@ make check   # P10 check, nm .data/.bss=0, C11 contract suite, independent Pytho
 - **Dual-Board `ESP-IDF v6.1.1` Receive-Only Release Binaries:**
   - `notomo-v1.0.0-m5sticks3.bin`: `350,288 B`, SHA-256 `36f9a1d5119dc58224488a5fd56ccb1b3a59f8f254daa34eeba692d8c12f43eb`
   - `notomo-v1.0.0-watcher-ota2.bin`: `503,984 B` (`< 2,097,152 B`, `76%` free), SHA-256 `d92b97201c28d6fc17549025b7e653a17a00b383b4c3598a33422638418a3d49`, `0` TX/DAC/Wi-Fi symbols, `magic=0xabcd5432`, `proj=noscatter_fw`, `ver=1.0.0`, canary `PIRANESI_TRIAL_SLOT_AUTO_RETURN_V2`, `partition-table.bin` SHA-256 `23e225124279140d4ec3e87c549e671ef62b9df610df454dcce4438c2cfdefdd`.
+
+---
+
+## Receive-Only (Default) vs Opt-In SoftSIM-Gated `RX/TX` Variant (`v1.1.0`)
+
+- **Default build (`-DSDR_ENABLE_TX=OFF`):** 100% receive-only, enforced post-link by `no_tx.cmake` (`0` `esp_sdr_tx_*` / `esp_sdr_dac_*` symbols).
+- **Opt-in `RX/TX` build (`-DSDR_ENABLE_TX=ON`):** Links `notomo_ta_anchor.{h,c}` and `softsim_gate.{h,c}` (`0 B` static `.data/.bss`, zero compiled-in credentials). All TX operations **fail closed with `-EACCES`** until a valid 130-hex Onomondo/NoModem SoftSIM TLV is loaded into volatile RAM at runtime (e.g., via [`sim2softsim`](https://github.com/P1R4N351/sim2softsim) `uart_load.py`).
+- **Capability:** Feeds live Band 2 PRACH→RAR Timing Advance and `TA MAC CE` steps directly into the 2D bistatic ellipsoid backprojector (`half_focal_m = L / 2`).
+- **Measured indoor bench benchmarks (SenseCAP Watcher, ESP32-S3, 8 MB Octal PSRAM, Band 2 / n25 `PCI 156`, `PLMN 302-720`):**
+  - 4G LTE B2 (`1937.5 / 1857.5 MHz`): `rar_ta=23–24` (`1,795.6–1,873.7 m`), `0 -> -3646 -> -2460 ppb` (`49–53 °C`), `cal=-4..+9` (`lr=0`), `rar_us=14.30–14.98 ms`, `enc_us=3.07–3.22 ms`, `4/5` `ph=1, ul=1` (`snr=8.7–13.9 dB`). Honest null: `got_ip=false` (`rar_us` alone exceeds `k=1` `13.0 ms` and `k=0` `5.0 ms` budgets).
+  - 5G NR n25 (`1975.450 / 1890.320 MHz`): `3/3` SIB1 (`101 B`, CRC `62c6008e`), `3/3` Octal-PSRAM PRACH TX (`gain=12, 15, 17`, `err=0`). Honest null: `rc=-116` (no NR RAR in `ra_win=10`).
+
+```sh
+# Host tests (ASan/UBSan + zero .data/.bss)
+make tx_test
+
+# Default receive-only firmware (no_tx.cmake enforced)
+idf.py -C firmware -B build-rx -DIDF_TARGET=esp32s3 build
+
+# Opt-in SoftSIM-gated RX/TX firmware
+idf.py -C firmware -B build-tx -DIDF_TARGET=esp32s3 -DSDR_ENABLE_TX=ON build
+```

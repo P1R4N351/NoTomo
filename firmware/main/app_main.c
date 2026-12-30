@@ -423,7 +423,33 @@ static void finish_watcher_report(nt_app_t *app, int nb, int rc, const notomo_re
 }
 #endif
 
+#if defined(SDR_ENABLE_TX) && SDR_ENABLE_TX
+#include <errno.h>
+#include <esp_sdr/esp_sdr_tx.h>
+#include "softsim_gate.h"
+#include "notomo_ta_anchor.h"
+
+static int sdr_tx_set_gain_gated(const softsim_gate_t *gate, int gain) __attribute__((used));
+static int sdr_tx_set_gain_gated(const softsim_gate_t *gate, int gain)
+{
+    const int rc = softsim_gate_require_tx(gate);
+    if (rc != 0) return rc;
+    return esp_sdr_tx_set_gain(gain);
+}
+
+static void sdr_tx_banner(void)
+{
+    softsim_gate_t gate = {0};
+    const int rc = sdr_tx_set_gain_gated(&gate, 0);
+    printf("[SDR-TX] SoftSIM-gated RX/TX variant enabled (unarmed rc=%d; load 130-hex TLV to arm)\n", rc);
+}
+#endif
+
 void app_main(void) {
+#if defined(SDR_ENABLE_TX) && SDR_ENABLE_TX
+    sdr_tx_banner();
+#endif
+
 #if defined(SDR_BOARD_WATCHER) && SDR_BOARD_WATCHER
     wt_ctx_t trial;
     char sum[256];

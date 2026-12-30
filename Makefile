@@ -45,3 +45,9 @@ check: p10 nm test asan
 
 clean:
 	rm -rf build
+
+.PHONY: tx_test
+tx_test:
+	$(CC) -std=c11 -O1 -g -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined -Iinclude src/softsim_gate.c src/notomo_ta_anchor.c tests/test_tx_variant.c -lm -o /tmp/NoTomo_tx_test
+	/tmp/NoTomo_tx_test
+	rm -f /tmp/NoTomo_tx_test
